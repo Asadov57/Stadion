@@ -30,7 +30,7 @@ public class GlobalExceptionHandler {
 
         String primaryMessage = fieldErrors.values().stream()
                 .findFirst()
-                .orElse("Daxil edilən məlumatlar düzgün deyil.");
+                .orElse("Some fields are not valid.");
 
         return buildResponse(HttpStatus.BAD_REQUEST, primaryMessage, request.getRequestURI(), fieldErrors);
     }
@@ -106,7 +106,7 @@ public class GlobalExceptionHandler {
     ) {
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
-                "Sorğu formatı yanlışdır. Zəhmət olmasa məlumatları yoxlayın.",
+                "Request format is not valid. Please check your input.",
                 request.getRequestURI(),
                 null
         );
@@ -119,7 +119,7 @@ public class GlobalExceptionHandler {
     ) {
         return buildResponse(
                 HttpStatus.CONFLICT,
-                "Bu qeyd artıq sistemdə mövcuddur.",
+                "This record already exists.",
                 request.getRequestURI(),
                 null
         );
@@ -132,7 +132,7 @@ public class GlobalExceptionHandler {
     ) {
         return buildResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
-                "Gözlənilməz server xətası baş verdi. Zəhmət olmasa yenidən cəhd edin.",
+                "A server error happened. Please try again.",
                 request.getRequestURI(),
                 null
         );

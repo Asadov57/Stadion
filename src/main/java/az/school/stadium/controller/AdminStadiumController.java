@@ -68,13 +68,13 @@ public class AdminStadiumController {
     @DeleteMapping("/reservations/{id}")
     public ResponseEntity<ApiMessageResponse> deleteReservation(@PathVariable Long id) {
         reservationService.deleteReservation(id);
-        return ResponseEntity.ok(message("Rezervasiya silindi və saat boşaldı.", 1L));
+        return ResponseEntity.ok(message("Booking deleted and time slot is free now.", 1L));
     }
 
     @DeleteMapping("/reservations")
     public ResponseEntity<ApiMessageResponse> resetAll() {
         long count = reservationService.resetAllReservations();
-        return ResponseEntity.ok(message("Bütün rezervasiyalar sıfırlandı (" + count + " qeyd silindi).", count));
+        return ResponseEntity.ok(message("All bookings were cleared (" + count + " removed).", count));
     }
 
     @GetMapping("/blocked")
@@ -90,7 +90,7 @@ public class AdminStadiumController {
     @DeleteMapping("/blocked/{id}")
     public ResponseEntity<ApiMessageResponse> unblock(@PathVariable Long id) {
         blocklistService.unblockStudent(id);
-        return ResponseEntity.ok(message("Blok götürüldü.", 1L));
+        return ResponseEntity.ok(message("Student was unblocked.", 1L));
     }
 
     @PutMapping("/stadium/status")

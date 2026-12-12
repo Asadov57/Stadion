@@ -1,4 +1,4 @@
-/* Məktəb Stadionu — Saatlıq Rezervasiya Sistemi (Vanilla JS) */
+/* School Stadium — Hourly Booking System (Vanilla JS) */
 (() => {
     "use strict";
 
@@ -84,7 +84,7 @@
         if (location.hash === "#admin") await switchView("admin");
     }
 
-    /* ---------- Tema ---------- */
+    /* ---------- Theme ---------- */
     function initTheme() {
         const saved = localStorage.getItem(KEYS.THEME);
         const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -97,14 +97,14 @@
         const dark = theme === "dark";
         dom["topbar-theme-icon"].innerHTML = dark ? ICON_SUN : ICON_MOON;
         dom["sidebar-theme-icon"].innerHTML = dark ? ICON_SUN : ICON_MOON;
-        dom["sidebar-theme-label"].textContent = dark ? "İşıqlı Tema" : "Qaranlıq Tema";
+        dom["sidebar-theme-label"].textContent = dark ? "Light Mode" : "Dark Mode";
     }
 
     function toggleTheme() {
         applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
     }
 
-    /* ---------- Hadisələr ---------- */
+    /* ---------- Events ---------- */
     function bindEvents() {
         dom["menu-toggle-btn"].addEventListener("click", () => toggleSidebar(true));
         dom["sidebar-close-btn"].addEventListener("click", () => toggleSidebar(false));
@@ -144,9 +144,9 @@
         dom["admin-logout-btn"].addEventListener("click", adminLogout);
         dom["admin-refresh-btn"].addEventListener("click", () => loadAdminData());
         dom["reset-all-btn"].addEventListener("click", () => confirmAction(
-            "Bütün Rezervləri Sıfırla",
-            "Bütün rezervasiyalar (tarixçə daxil) silinəcək. Davam etmək istəyirsiniz?",
-            "Sıfırla",
+            "Reset All Bookings",
+            "All bookings (including history) will be deleted. Do you want to continue?",
+            "Reset",
             () => adminAction(API.RESERVATIONS, "DELETE")
         ));
         dom["admin-schedule-tbody"].addEventListener("click", handleTableAction);
@@ -191,12 +191,12 @@
 
         if (isStudent) {
             if (location.hash === "#admin") history.replaceState(null, "", location.pathname);
-            dom["topbar-title"].textContent = "Stadion Rezervasiyası";
-            dom["topbar-subtitle"].textContent = "Saatlıq stadion rezervasiyası (09:00 – 17:00)";
+            dom["topbar-title"].textContent = "Stadium Booking";
+            dom["topbar-subtitle"].textContent = "Hourly stadium booking (09:00 – 17:00)";
             await loadSummary();
         } else {
             if (location.hash !== "#admin") history.replaceState(null, "", "#admin");
-            dom["topbar-subtitle"].textContent = "Rezervasiyaların təsdiqi və idarəedilməsi";
+            dom["topbar-subtitle"].textContent = "Approve and manage bookings";
             await renderAdminView();
         }
         updateAdminNav();
@@ -218,14 +218,14 @@
                 updateAdminNav();
                 if (state.view === "admin") renderAdminView();
             }
-            const err = new Error((data && data.message) || "Serverlə əlaqədə xəta baş verdi.");
+            const err = new Error((data && data.message) || "A server error happened.");
             err.fieldErrors = data && data.fieldErrors;
             throw err;
         }
         return data;
     }
 
-    /* ---------- Şagird bölməsi ---------- */
+    /* ---------- Student section ---------- */
     async function loadSummary(silent = false) {
         try {
             state.summary = await api(API.SUMMARY);
@@ -251,16 +251,16 @@
         });
         dom["sidebar-status-dot"].className = `status-dot status-dot--${mod}`;
         dom["sidebar-status-text"].textContent = s.statusLabel;
-        dom["sidebar-spots-text"].textContent = `${s.availableSlots} / ${s.totalSlots} boş saat`;
+        dom["sidebar-spots-text"].textContent = `${s.availableSlots} / ${s.totalSlots} free slots`;
         dom["sidebar-progress-fill"].style.width = `${Math.round((used / s.totalSlots) * 100)}%`;
 
         if (s.status !== "OPEN") {
             dom["hero-status-desc"].textContent = s.statusDescription;
         } else {
-            dom["hero-status-desc"].textContent = "Boş saatı seçin, məlumatlarınızı daxil edin. Rezervasiya müəllim tərəfindən təsdiqləndikdən sonra qüvvəyə minir.";
+            dom["hero-status-desc"].textContent = "Choose a free time slot and enter your details. Your booking becomes active after teacher approval.";
         }
         dom["hero-status-note"].classList.toggle("hidden", !s.statusNote);
-        dom["hero-status-note"].textContent = s.statusNote ? `Admin qeydi: ${s.statusNote}` : "";
+        dom["hero-status-note"].textContent = s.statusNote ? `Admin note: ${s.statusNote}` : "";
 
         dom["free-slots-number"].textContent = s.availableSlots;
         dom["total-slots-number"].textContent = s.totalSlots;
@@ -291,10 +291,10 @@
             let sub;
             if (slot.slotStatus === "AVAILABLE") {
                 cls += slot.available ? " slot-btn--free" : " slot-btn--taken";
-                sub = slot.available ? "Boşdur" : "Bağlıdır";
+                sub = slot.available ? "Free" : "Closed";
             } else if (slot.slotStatus === "PENDING") {
                 cls += " slot-btn--pending";
-                sub = `Təsdiq gözləyir · ${slot.studentGrade || ""}`;
+                sub = `Waiting · ${slot.studentGrade || ""}`;
             } else {
                 cls += " slot-btn--taken";
                 sub = `${slot.slotStatusLabel} · ${slot.studentGrade || ""}`;
@@ -307,7 +307,7 @@
 
         const box = dom["selected-slot-box"];
         const sel = s.slots.find((x) => x.slot === state.selectedSlot);
-        box.textContent = sel ? `Seçilmiş saat: ${sel.label}` : "Saat seçilməyib — yuxarıdan boş saat seçin";
+        box.textContent = sel ? `Selected time: ${sel.label}` : "No time slot selected — choose a free slot above";
         box.classList.toggle("selected-slot-box--active", Boolean(sel));
     }
 
@@ -317,7 +317,7 @@
         const alertBox = dom["registration-closed-alert"];
         if (s.registrationOpen) {
             badge.className = "badge badge--green";
-            badge.textContent = "Rezervasiya Açıqdır";
+            badge.textContent = "Booking Open";
             alertBox.classList.add("hidden");
             dom["reservation-form"].classList.remove("hidden");
             return;
@@ -327,13 +327,13 @@
         if (s.status !== "OPEN") {
             badge.className = s.status === "MAINTENANCE" ? "badge badge--amber" : "badge badge--red";
             badge.textContent = s.statusLabel;
-            dom["closed-state-title"].textContent = `Stadion hazırda "${s.statusLabel}" statusundadır`;
+            dom["closed-state-title"].textContent = `The stadium is "${s.statusLabel}" right now`;
             dom["closed-state-message"].textContent = s.statusNote || s.statusDescription;
         } else {
             badge.className = "badge badge--red";
-            badge.textContent = "Bütün saatlar doludur";
-            dom["closed-state-title"].textContent = "Bu gün üçün bütün saatlar tutulub";
-            dom["closed-state-message"].textContent = "Saat boşaldıqda (ləğv və ya rədd olunduqda) rezervasiya yenidən açılacaq.";
+            badge.textContent = "All Slots Full";
+            dom["closed-state-title"].textContent = "All time slots for today are full";
+            dom["closed-state-message"].textContent = "When a slot becomes free, booking will open again.";
         }
     }
 
@@ -361,15 +361,15 @@
         };
 
         const errors = {};
-        if (!payload.timeSlot) errors.timeSlot = "Zəhmət olmasa boş saat seçin";
-        if (payload.firstName.length < 2) errors.firstName = "Ad ən azı 2 simvol olmalıdır";
-        if (payload.lastName.length < 2) errors.lastName = "Soyad ən azı 2 simvol olmalıdır";
-        if (!isSchoolEmail(payload.email)) errors.email = `Yalnız @${EMAIL_DOMAIN} məktəb ünvanı qəbul olunur`;
-        if (!payload.grade) errors.grade = "Sinif sahəsi məcburidir";
+        if (!payload.timeSlot) errors.timeSlot = "Please choose a free time slot";
+        if (payload.firstName.length < 2) errors.firstName = "First name must be at least 2 letters";
+        if (payload.lastName.length < 2) errors.lastName = "Last name must be at least 2 letters";
+        if (!isSchoolEmail(payload.email)) errors.email = `Only @${EMAIL_DOMAIN} school emails are allowed`;
+        if (!payload.grade) errors.grade = "Class is required";
 
         ["timeSlot", "firstName", "lastName", "email", "grade"].forEach((f) => setFieldError(f, errors[f] || ""));
         if (Object.keys(errors).length) {
-            toast("Zəhmət olmasa formdakı xətaları düzəldin.", "warning");
+            toast("Please fix the errors in the form.", "warning");
             return;
         }
 
@@ -378,7 +378,7 @@
             const res = await api(API.RESERVE, { method: "POST", body: JSON.stringify(payload) });
             dom["reservation-form"].reset();
             state.selectedSlot = null;
-            toast(`${res.fullName}: ${res.timeSlotLabel} rezervasiyası göndərildi. Müəllim təsdiqi gözlənilir.`, "success");
+            toast(`${res.fullName}: ${res.timeSlotLabel} booking sent. Waiting for teacher approval.`, "success");
             await loadSummary();
         } catch (err) {
             if (err.fieldErrors) Object.entries(err.fieldErrors).forEach(([f, m]) => setFieldError(f, m));
@@ -394,7 +394,7 @@
     function setSubmitting(loading) {
         dom["submit-reservation-btn"].disabled = loading;
         dom["submit-spinner"].classList.toggle("hidden", !loading);
-        dom["submit-btn-text"].textContent = loading ? "Göndərilir..." : "Rezervasiya Göndər";
+        dom["submit-btn-text"].textContent = loading ? "Sending..." : "Send Booking";
     }
 
     async function submitCancelRequest(e) {
@@ -409,9 +409,9 @@
         };
 
         let msg = "";
-        if (payload.firstName.length < 2 || payload.lastName.length < 2) msg = "Ad və soyad daxil edilməlidir.";
-        else if (!isSchoolEmail(payload.email)) msg = `Yalnız @${EMAIL_DOMAIN} məktəb ünvanı qəbul olunur.`;
-        else if (payload.reason.length < 3) msg = "Ləğv səbəbini yazın.";
+        if (payload.firstName.length < 2 || payload.lastName.length < 2) msg = "Please enter your first name and last name.";
+        else if (!isSchoolEmail(payload.email)) msg = `Only @${EMAIL_DOMAIN} school emails are allowed.`;
+        else if (payload.reason.length < 3) msg = "Please write your reason.";
         if (msg) {
             errBox.textContent = msg;
             errBox.classList.remove("hidden");
@@ -422,7 +422,7 @@
         try {
             const res = await api(API.CANCEL_REQ, { method: "POST", body: JSON.stringify(payload) });
             dom["cancel-form"].reset();
-            toast(`${res.timeSlotLabel} üçün ləğv müraciətiniz adminə göndərildi. Müəllim təsdiqi gözlənilir.`, "success");
+            toast(`Your cancel request for ${res.timeSlotLabel} was sent. Waiting for teacher approval.`, "success");
             await loadSummary();
         } catch (err) {
             errBox.textContent = err.message;
@@ -433,7 +433,7 @@
         }
     }
 
-    /* ---------- Admin girişi ---------- */
+    /* ---------- Admin login ---------- */
     function clearSession() {
         state.token = null;
         state.username = null;
@@ -443,13 +443,13 @@
 
     function updateAdminNav() {
         const loggedIn = Boolean(state.token);
-        dom["nav-admin-label"].textContent = loggedIn ? "Admin Paneli" : "Admin Girişi";
+        dom["nav-admin-label"].textContent = loggedIn ? "Admin Panel" : "Admin Login";
         dom["nav-admin-badge"].classList.toggle("hidden", !loggedIn);
         dom["topbar-admin-btn-label"].textContent = state.view === "admin"
-            ? "Rezervasiya"
-            : (loggedIn ? "Admin Paneli" : "Admin Girişi");
+            ? "Booking"
+            : (loggedIn ? "Admin Panel" : "Admin Login");
         if (state.view === "admin") {
-            dom["topbar-title"].textContent = loggedIn ? "Admin Paneli" : "Admin Girişi";
+            dom["topbar-title"].textContent = loggedIn ? "Admin Panel" : "Admin Login";
         }
     }
 
@@ -471,7 +471,7 @@
         const username = dom.adminUsername.value.trim();
         const password = dom.adminPassword.value;
         if (!username || !password) {
-            errBox.textContent = "İstifadəçi adı və şifrə daxil edilməlidir.";
+            errBox.textContent = "Please enter your username and password.";
             errBox.classList.remove("hidden");
             return;
         }
@@ -499,11 +499,11 @@
     async function adminLogout() {
         try { await api(API.LOGOUT, { method: "POST", auth: true }); } catch { /* ignore */ }
         clearSession();
-        toast("Admin sessiyasından çıxış edildi.", "success");
+        toast("You logged out of the admin panel.", "success");
         await renderAdminView();
     }
 
-    /* ---------- Admin məlumatları ---------- */
+    /* ---------- Admin data ---------- */
     async function loadAdminData(silent = false) {
         if (!state.token) return;
         try {
@@ -546,26 +546,26 @@
     function actionButtons(item, id, email, fullName, blocked) {
         const btns = [];
         if (item === "PENDING") {
-            btns.push(`<button class="btn btn--success btn--xs" data-act="approve" data-id="${id}" data-name="${esc(fullName)}">Təsdiqlə</button>`);
-            btns.push(`<button class="btn btn--outline-danger btn--xs" data-act="reject" data-id="${id}" data-name="${esc(fullName)}">Rədd et</button>`);
+            btns.push(`<button class="btn btn--success btn--xs" data-act="approve" data-id="${id}" data-name="${esc(fullName)}">Approve</button>`);
+            btns.push(`<button class="btn btn--outline-danger btn--xs" data-act="reject" data-id="${id}" data-name="${esc(fullName)}">Reject</button>`);
         }
         if (item === "CANCEL_REQUESTED") {
-            btns.push(`<button class="btn btn--success btn--xs" data-act="cancel-approve" data-id="${id}" data-name="${esc(fullName)}">Ləğvi təsdiqlə</button>`);
-            btns.push(`<button class="btn btn--ghost btn--xs" data-act="cancel-reject" data-id="${id}" data-name="${esc(fullName)}">Ləğvi rədd et</button>`);
+            btns.push(`<button class="btn btn--success btn--xs" data-act="cancel-approve" data-id="${id}" data-name="${esc(fullName)}">Approve Cancel</button>`);
+            btns.push(`<button class="btn btn--ghost btn--xs" data-act="cancel-reject" data-id="${id}" data-name="${esc(fullName)}">Reject Cancel</button>`);
         }
         if (!blocked && email) {
-            btns.push(`<button class="btn btn--danger btn--xs" data-act="block" data-email="${esc(email)}" data-name="${esc(fullName)}">Blokla</button>`);
+            btns.push(`<button class="btn btn--danger btn--xs" data-act="block" data-email="${esc(email)}" data-name="${esc(fullName)}">Block</button>`);
         }
-        btns.push(`<button class="btn btn--ghost btn--xs" data-act="delete" data-id="${id}" data-name="${esc(fullName)}">Sil</button>`);
+        btns.push(`<button class="btn btn--ghost btn--xs" data-act="delete" data-id="${id}" data-name="${esc(fullName)}">Delete</button>`);
         return `<div class="action-group">${btns.join("")}</div>`;
     }
 
     function renderSchedule() {
         dom["admin-schedule-tbody"].innerHTML = state.schedule.map((row) => {
             if (row.available) {
-                return `<tr><td><strong>${esc(row.label)}</strong></td><td class="muted-text" colspan="5">Boşdur</td><td></td></tr>`;
+                return `<tr><td><strong>${esc(row.label)}</strong></td><td class="muted-text" colspan="5">Free</td><td></td></tr>`;
             }
-            const blockedTag = row.blocked ? '<span class="blocked-tag">Bloklanıb</span>' : "";
+            const blockedTag = row.blocked ? '<span class="blocked-tag">Blocked</span>' : "";
             const reason = row.cancelReason
                 ? `${esc(row.cancelReason)}<br><small class="muted-text">${esc(row.cancelRequesterName || "")} · ${esc(fmt(row.cancelRequestedAt))}</small>`
                 : '<span class="muted-text">—</span>';
@@ -583,13 +583,13 @@
 
     function renderHistory() {
         if (!state.history.length) {
-            dom["admin-history-tbody"].innerHTML = '<tr><td colspan="7" class="table-empty-cell">Hələ heç bir müraciət yoxdur.</td></tr>';
+            dom["admin-history-tbody"].innerHTML = '<tr><td colspan="7" class="table-empty-cell">No bookings yet.</td></tr>';
             return;
         }
         dom["admin-history-tbody"].innerHTML = state.history.map((r) => {
-            const blockedTag = r.blocked ? '<span class="blocked-tag">Bloklanıb</span>' : "";
+            const blockedTag = r.blocked ? '<span class="blocked-tag">Blocked</span>' : "";
             const blockBtn = !r.blocked
-                ? `<button class="btn btn--danger btn--xs" data-act="block" data-email="${esc(r.email)}" data-name="${esc(r.fullName)}">Blokla</button>`
+                ? `<button class="btn btn--danger btn--xs" data-act="block" data-email="${esc(r.email)}" data-name="${esc(r.fullName)}">Block</button>`
                 : "";
             return `<tr>
                 <td>${esc(r.timeSlotLabel)}</td>
@@ -599,7 +599,7 @@
                 <td>${badge(r.status, r.statusLabel)}</td>
                 <td>${esc(fmt(r.registeredAt))}</td>
                 <td class="td-actions"><div class="action-group">${blockBtn}
-                    <button class="btn btn--ghost btn--xs" data-act="delete" data-id="${r.id}" data-name="${esc(r.fullName)}">Sil</button></div></td>
+                    <button class="btn btn--ghost btn--xs" data-act="delete" data-id="${r.id}" data-name="${esc(r.fullName)}">Delete</button></div></td>
             </tr>`;
         }).join("");
     }
@@ -607,7 +607,7 @@
     function renderBlocked() {
         renderKpis();
         if (!state.blocked.length) {
-            dom["blocked-list"].innerHTML = '<p class="muted-text">Bloklanmış şagird yoxdur.</p>';
+            dom["blocked-list"].innerHTML = '<p class="muted-text">No blocked students.</p>';
             return;
         }
         dom["blocked-list"].innerHTML = state.blocked.map((b) => `
@@ -616,7 +616,7 @@
                     <strong>${esc(b.email)}</strong>
                     <small>${esc(b.fullName || "")}${b.reason ? " · " + esc(b.reason) : ""} · ${esc(fmt(b.blockedAt))}</small>
                 </div>
-                <button class="btn btn--ghost btn--xs" data-unblock="${b.id}">Bloku götür</button>
+                <button class="btn btn--ghost btn--xs" data-unblock="${b.id}">Unblock</button>
             </div>`).join("");
     }
 
@@ -629,14 +629,14 @@
 
         switch (btn.dataset.act) {
             case "approve": return adminAction(`${base}/approve`, "POST");
-            case "reject": return confirmAction("Rezervasiyanı rədd et", `${name} adlı şagirdin rezervasiyası rədd edilsin?`, "Rədd et", () => adminAction(`${base}/reject`, "POST"));
-            case "cancel-approve": return confirmAction("Ləğvi təsdiqlə", `${name} adlı şagirdin rezervasiyası ləğv edilsin və saat boşaldılsın?`, "Təsdiqlə", () => adminAction(`${base}/cancel/approve`, "POST"));
+            case "reject": return confirmAction("Reject Booking", `Reject the booking for ${name}?`, "Reject", () => adminAction(`${base}/reject`, "POST"));
+            case "cancel-approve": return confirmAction("Approve Cancel", `Cancel the booking for ${name} and free the time slot?`, "Approve", () => adminAction(`${base}/cancel/approve`, "POST"));
             case "cancel-reject": return adminAction(`${base}/cancel/reject`, "POST");
-            case "delete": return confirmAction("Qeydi sil", `${name} adlı şagirdin qeydi tamamilə silinsin?`, "Sil", () => adminAction(base, "DELETE"));
+            case "delete": return confirmAction("Delete Booking", `Delete the booking record for ${name}?`, "Delete", () => adminAction(base, "DELETE"));
             case "block": return confirmAction(
-                "Şagirdi blokla",
-                `${btn.dataset.email} ünvanı bloklansın? Aktiv rezervasiyası ləğv olunacaq və bir daha rezerv edə bilməyəcək.`,
-                "Blokla",
+                "Block Student",
+                `Block ${btn.dataset.email}? Any active booking will be cancelled and this student cannot book again.`,
+                "Block",
                 () => adminAction(API.BLOCKED, "POST", { email: btn.dataset.email, fullName: name })
             );
             default: return undefined;
@@ -647,7 +647,7 @@
         e.preventDefault();
         const email = dom.blockEmail.value.trim().toLowerCase();
         if (!isSchoolEmail(email)) {
-            toast(`Yalnız @${EMAIL_DOMAIN} ünvanı bloklana bilər.`, "warning");
+            toast(`Only @${EMAIL_DOMAIN} emails can be blocked.`, "warning");
             return;
         }
         const ok = await adminAction(API.BLOCKED, "POST", {
@@ -665,7 +665,7 @@
                 ? res.message
                 : res && res.statusLabel
                     ? `${res.fullName}: ${res.statusLabel}`
-                    : res && res.email ? `${res.email} bloklandı.` : "Əməliyyat uğurla icra olundu.";
+                    : res && res.email ? `${res.email} was blocked.` : "Done.";
             toast(msg, "success");
             await loadAdminData(true);
             return true;
@@ -689,7 +689,7 @@
             });
             state.summary = res;
             renderSummary();
-            toast(`Stadion statusu "${res.statusLabel}" olaraq yeniləndi.`, "success");
+            toast(`Stadium status changed to "${res.statusLabel}".`, "success");
         } catch (err) {
             toast(err.message, "error");
         } finally {
@@ -697,7 +697,7 @@
         }
     }
 
-    /* ---------- Modal və bildirişlər ---------- */
+    /* ---------- Modal and notifications ---------- */
     function confirmAction(title, message, label, cb) {
         dom["modal-title"].textContent = title;
         dom["modal-message"].textContent = message;
@@ -714,7 +714,7 @@
     function toast(message, type = "success") {
         const el = document.createElement("div");
         el.className = `toast toast--${type}`;
-        el.innerHTML = `<span>${esc(message)}</span><button type="button" class="toast-close" aria-label="Bağla">&times;</button>`;
+        el.innerHTML = `<span>${esc(message)}</span><button type="button" class="toast-close" aria-label="Close">&times;</button>`;
         const remove = () => el.remove();
         el.querySelector(".toast-close").addEventListener("click", remove);
         dom["toast-container"].appendChild(el);

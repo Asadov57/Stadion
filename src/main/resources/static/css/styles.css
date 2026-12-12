@@ -1,7 +1,7 @@
 /* ============================================================
-   Məktəb Stadionu Rezervasiya Sistemi — Dizayn Sistemi
-   Minimalist İdman / Stadion Üslubu (Yaşıl, Tünd Göy, Ağ)
-   Light & Dark Tema Dəstəyi + Tam Mobil Uyğunluq
+   School Stadium Booking System — Design System
+   Minimalist Sports / Stadium Style (Green, Dark Navy, White)
+   Light & Dark Theme Support + Full Mobile Responsive Layout
    ============================================================ */
 
 :root {
@@ -1797,7 +1797,7 @@ textarea {
 
 
 /* ============================================================
-   Saatlıq Rezerv Komponentləri
+   Hourly Booking Components
    ============================================================ */
 .slot-segments {
     grid-template-columns: repeat(8, 1fr);

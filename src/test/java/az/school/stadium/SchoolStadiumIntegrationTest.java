@@ -64,29 +64,29 @@ class SchoolStadiumIntegrationTest {
 
     @Test
     void shouldEnforceSchoolDomainOneStudentPerSlotAndOneSlotPerStudent() throws Exception {
-        // Gmail.com artıq qəbul olunmur — yalnız @std.beu.edu.az
-        reserve(TimeSlot.SLOT_09_10, "Əli", "Məmmədov", "ali@gmail.com", "10B")
+        // gmail.com is not allowed — only @std.beu.edu.az
+        reserve(TimeSlot.SLOT_09_10, "Ali", "Mammadov", "ali@gmail.com", "10B")
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.fieldErrors.email", containsString("std.beu.edu.az")));
 
-        // Uğurlu rezervasiya → təsdiq gözləyir
-        reserve(TimeSlot.SLOT_09_10, "Əli", "Məmmədov", "ali@std.beu.edu.az", "10b")
+        // Valid booking starts as PENDING (waiting for teacher approval)
+        reserve(TimeSlot.SLOT_09_10, "Ali", "Mammadov", "ali@std.beu.edu.az", "10b")
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status", is("PENDING")))
                 .andExpect(jsonPath("$.grade", is("10B")));
 
-        // Eyni saat başqa şagird üçün tutulub
-        reserve(TimeSlot.SLOT_09_10, "Vəli", "Əliyev", "veli@std.beu.edu.az", "11A")
+        // Same slot is already taken for another student
+        reserve(TimeSlot.SLOT_09_10, "Vali", "Aliyev", "veli@std.beu.edu.az", "11A")
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.message", containsString("artıq tutulub")));
+                .andExpect(jsonPath("$.message", containsString("already taken")));
 
-        // Eyni şagird başqa saat üçün avtomatik rədd edilir
-        reserve(TimeSlot.SLOT_10_11, "Əli", "Məmmədov", "ALI@std.beu.edu.az", "10B")
+        // Same student trying to book a second slot is automatically rejected
+        reserve(TimeSlot.SLOT_10_11, "Ali", "Mammadov", "ALI@std.beu.edu.az", "10B")
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.message", containsString("avtomatik rədd")));
+                .andExpect(jsonPath("$.message", containsString("automatically rejected")));
 
-        // Başqa şagird başqa saatı rezerv edə bilər
-        reserve(TimeSlot.SLOT_10_11, "Vəli", "Əliyev", "veli@std.beu.edu.az", "11A")
+        // Another student can book a different free slot
+        reserve(TimeSlot.SLOT_10_11, "Vali", "Aliyev", "veli@std.beu.edu.az", "11A")
                 .andExpect(status().isCreated());
 
         mockMvc.perform(get("/api/stadium/summary"))
@@ -99,7 +99,7 @@ class SchoolStadiumIntegrationTest {
 
     @Test
     void shouldRequireTeacherApprovalForReservationAndCancellation() throws Exception {
-        long id = idOf(reserve(TimeSlot.SLOT_13_14, "Aysel", "Quliyeva", "aysel@std.beu.edu.az", "9A")
+        long id = idOf(reserve(TimeSlot.SLOT_13_14, "Aysel", "Guliyeva", "aysel@std.beu.edu.az", "9A")
                 .andExpect(status().isCreated()));
         String token = loginAsAdmin();
 
@@ -107,33 +107,33 @@ class SchoolStadiumIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status", is("APPROVED")));
 
-        // Ad/soyad uyğun gəlmirsə ləğv müraciəti qəbul olunmur
-        cancel("Başqa", "Ad", "aysel@std.beu.edu.az", "Xəstəyəm")
+        // Wrong name must be rejected
+        cancel("Other", "Name", "aysel@std.beu.edu.az", "I am sick")
                 .andExpect(status().isConflict());
 
-        cancel("Aysel", "Quliyeva", "aysel@std.beu.edu.az", "Xəstələndiyim üçün gələ bilməyəcəm")
+        cancel("Aysel", "Guliyeva", "aysel@std.beu.edu.az", "I am sick and cannot come")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status", is("CANCEL_REQUESTED")));
 
-        // Ləğv təsdiqlənməyənə qədər saat tutulu qalır
-        reserve(TimeSlot.SLOT_13_14, "Nurlan", "Həsənov", "nurlan@std.beu.edu.az", "11C")
+        // Slot stays taken until teacher approves cancellation
+        reserve(TimeSlot.SLOT_13_14, "Nurlan", "Hasanov", "nurlan@std.beu.edu.az", "11C")
                 .andExpect(status().isConflict());
 
-        // Müəllim ləğvi rədd edir → yenidən APPROVED
+        // Teacher rejects cancel request -> back to APPROVED
         mockMvc.perform(post("/api/admin/reservations/" + id + "/cancel/reject").header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status", is("APPROVED")));
 
-        cancel("Aysel", "Quliyeva", "aysel@std.beu.edu.az", "Yenə gələ bilmirəm").andExpect(status().isOk());
+        cancel("Aysel", "Guliyeva", "aysel@std.beu.edu.az", "Still cannot come").andExpect(status().isOk());
         mockMvc.perform(post("/api/admin/reservations/" + id + "/cancel/approve").header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status", is("CANCELLED")));
 
-        // Saat boşaldı
-        reserve(TimeSlot.SLOT_13_14, "Nurlan", "Həsənov", "nurlan@std.beu.edu.az", "11C")
+        // Slot is free now
+        reserve(TimeSlot.SLOT_13_14, "Nurlan", "Hasanov", "nurlan@std.beu.edu.az", "11C")
                 .andExpect(status().isCreated());
 
-        // Rədd edilmə
+        // Reject pending booking
         long nurlanId = reservationRepository.findAll().stream()
                 .filter(r -> r.getEmail().equals("nurlan@std.beu.edu.az")).findFirst().orElseThrow().getId();
         mockMvc.perform(post("/api/admin/reservations/" + nurlanId + "/reject").header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
@@ -143,24 +143,24 @@ class SchoolStadiumIntegrationTest {
 
     @Test
     void shouldBlockStudentAndPreventFutureReservations() throws Exception {
-        reserve(TimeSlot.SLOT_15_16, "Rəşad", "Kərimov", "reshad@std.beu.edu.az", "10A")
+        reserve(TimeSlot.SLOT_15_16, "Rashad", "Karimov", "reshad@std.beu.edu.az", "10A")
                 .andExpect(status().isCreated());
         String token = loginAsAdmin();
 
-        BlockStudentRequest block = new BlockStudentRequest("reshad@std.beu.edu.az", null, "Qaydaları pozub");
+        BlockStudentRequest block = new BlockStudentRequest("reshad@std.beu.edu.az", null, "Broke the rules");
         mockMvc.perform(post("/api/admin/blocked")
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(block)))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.fullName", is("Rəşad Kərimov")));
+                .andExpect(jsonPath("$.fullName", is("Rashad Karimov")));
 
-        // Aktiv rezervasiyası ləğv olundu və saat boşaldı
+        // Active booking was cancelled and slot is free
         mockMvc.perform(get("/api/stadium/summary")).andExpect(jsonPath("$.availableSlots", is(8)));
 
-        reserve(TimeSlot.SLOT_16_17, "Rəşad", "Kərimov", "reshad@std.beu.edu.az", "10A")
+        reserve(TimeSlot.SLOT_16_17, "Rashad", "Karimov", "reshad@std.beu.edu.az", "10A")
                 .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.message", containsString("bloklanıb")));
+                .andExpect(jsonPath("$.message", containsString("blocked")));
 
         mockMvc.perform(get("/api/admin/blocked").header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
                 .andExpect(status().isOk())
@@ -177,7 +177,7 @@ class SchoolStadiumIntegrationTest {
 
         mockMvc.perform(post("/api/admin/login")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(new AdminLoginRequest("test-admin", "yanlis"))))
+                        .content(objectMapper.writeValueAsString(new AdminLoginRequest("test-admin", "wrong"))))
                 .andExpect(status().isUnauthorized());
 
         String token = loginAsAdmin();
@@ -190,11 +190,11 @@ class SchoolStadiumIntegrationTest {
         mockMvc.perform(put("/api/admin/stadium/status")
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(new StadiumStatusUpdateRequest(StadiumStatus.MAINTENANCE, "Ot örtüyü"))))
+                        .content(objectMapper.writeValueAsString(new StadiumStatusUpdateRequest(StadiumStatus.MAINTENANCE, "Grass repair"))))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.statusLabel", is("Təmirdədir")));
+                .andExpect(jsonPath("$.statusLabel", is("Under Maintenance")));
 
-        reserve(TimeSlot.SLOT_09_10, "Əli", "Məmmədov", "ali@std.beu.edu.az", "10B")
+        reserve(TimeSlot.SLOT_09_10, "Ali", "Mammadov", "ali@std.beu.edu.az", "10B")
                 .andExpect(status().isConflict());
     }
 

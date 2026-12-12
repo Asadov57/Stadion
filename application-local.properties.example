@@ -1,5 +1,5 @@
-# Bu faylı "application-local.properties" adı ilə kopyalayın və öz məlumatlarınızı yazın.
-# "application-local.properties" faylı .gitignore daxilindədir və GitHub-a yüklənmir.
+# Copy this file to "application-local.properties" and enter your own details.
+# "application-local.properties" is in .gitignore and is not pushed to GitHub.
 
 spring.datasource.url=jdbc:postgresql://localhost:5432/your_database_name
 spring.datasource.username=your_db_username

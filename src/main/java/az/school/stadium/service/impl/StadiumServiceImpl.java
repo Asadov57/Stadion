@@ -86,7 +86,7 @@ public class StadiumServiceImpl implements StadiumService {
                         .label(slot.getLabel())
                         .available(stadiumOpen)
                         .slotStatus("AVAILABLE")
-                        .slotStatusLabel("Boşdur")
+                        .slotStatusLabel("Free")
                         .build());
             } else {
                 if (existing.getStatus() == ReservationStatus.PENDING) {
@@ -98,8 +98,8 @@ public class StadiumServiceImpl implements StadiumService {
                 }
 
                 String publicLabel = existing.getStatus() == ReservationStatus.APPROVED
-                        ? "Rezerv olunub"
-                        : existing.getStatus().getLabelAz();
+                        ? "Booked"
+                        : existing.getStatus().getLabel();
 
                 slots.add(TimeSlotSummaryResponse.builder()
                         .slot(slot)
@@ -116,8 +116,8 @@ public class StadiumServiceImpl implements StadiumService {
 
         return StadiumSummaryResponse.builder()
                 .status(config.getStatus())
-                .statusLabel(config.getStatus().getLabelAz())
-                .statusDescription(config.getStatus().getDefaultDescriptionAz())
+                .statusLabel(config.getStatus().getLabel())
+                .statusDescription(config.getStatus().getDefaultDescription())
                 .statusNote(config.getStatusNote())
                 .totalSlots(TimeSlot.values().length)
                 .availableSlots(availableCount)

@@ -28,12 +28,12 @@ public class AdminAuthInterceptor implements HandlerInterceptor {
 
         String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (authHeader == null || !authHeader.startsWith(BEARER_PREFIX)) {
-            throw new UnauthorizedException("Admin panelinə giriş üçün təsdiqləmə tələb olunur.");
+            throw new UnauthorizedException("Please log in to open the admin panel.");
         }
 
         String token = authHeader.substring(BEARER_PREFIX.length()).trim();
         String username = adminAuthService.getUsernameByToken(token)
-                .orElseThrow(() -> new UnauthorizedException("Admin sessiyası etibarsızdır və ya vaxtı bitib. Yenidən daxil olun."));
+                .orElseThrow(() -> new UnauthorizedException("Your admin session has ended. Please log in again."));
 
         request.setAttribute(ADMIN_TOKEN_ATTRIBUTE, token);
         request.setAttribute(ADMIN_USERNAME_ATTRIBUTE, username);

@@ -38,8 +38,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class ReservationServiceImpl implements ReservationService {
 
-    private static final Locale AZ_LOCALE = Locale.forLanguageTag("az");
-
     private final ReservationRepository reservationRepository;
     private final StadiumConfigRepository stadiumConfigRepository;
     private final BlockedStudentRepository blockedStudentRepository;
@@ -51,9 +49,9 @@ public class ReservationServiceImpl implements ReservationService {
         StadiumConfig config = lockStadiumConfig();
 
         if (config.getStatus() != StadiumStatus.OPEN) {
-            String message = "Stadion hazırda \"" + config.getStatus().getLabelAz() + "\" statusundadır və rezervasiya aktiv deyil.";
+            String message = "The stadium is \"" + config.getStatus().getLabel() + "\" right now. Booking is not open.";
             if (config.getStatusNote() != null && !config.getStatusNote().isBlank()) {
-                message += " Qeyd: " + config.getStatusNote();
+                message += " Note: " + config.getStatusNote();
             }
             throw new StadiumUnavailableException(message);
         }
@@ -62,11 +60,11 @@ public class ReservationServiceImpl implements ReservationService {
 
         if (blockedStudentRepository.existsByEmailIgnoreCase(normalizedEmail)) {
             throw new StudentBlockedException(
-                    "Bu e-poçt ünvanı admin tərəfindən bloklanıb. Yeni rezervasiya edə bilməzsiniz."
+                    "This email is blocked by the admin. You cannot make a new booking."
             );
         }
 
-        // Unikal qayda: eyni şagird digər saat üçün ikinci rezervasiya etdikdə avtomatik rədd olunur
+        // Unique rule: one student can only book one time slot; a second request is automatically rejected
         Optional<Reservation> existingForStudent = reservationRepository.findFirstByEmailIgnoreCaseAndStatusIn(
                 normalizedEmail,
                 ReservationStatus.ACTIVE_STATUSES
@@ -74,22 +72,22 @@ public class ReservationServiceImpl implements ReservationService {
         if (existingForStudent.isPresent()) {
             Reservation existing = existingForStudent.get();
             throw new DuplicateReservationException(
-                    "Siz artıq " + existing.getTimeSlot().getLabel()
-                            + " saatı üçün qeydiyyatdan keçmisiniz (" + existing.getStatus().getLabelAz()
-                            + "). Eyni şagird başqa saat üçün ikinci rezervasiya edə bilməz — sorğunuz avtomatik rədd edildi."
+                    "You already booked " + existing.getTimeSlot().getLabel()
+                            + " (" + existing.getStatus().getLabel()
+                            + "). One student can only book one time slot, so your second request was automatically rejected."
             );
         }
 
-        // Hər 1 saatlıq intervalda yalnız 1 şagird qeydiyyatdan keçə bilər
+        // Only 1 student can book each 1-hour slot
         if (reservationRepository.existsByTimeSlotAndStatusIn(request.getTimeSlot(), ReservationStatus.ACTIVE_STATUSES)) {
             throw new SlotAlreadyTakenException(
-                    request.getTimeSlot().getLabel() + " saat aralığı artıq tutulub. Zəhmət olmasa başqa boş saat seçin."
+                    request.getTimeSlot().getLabel() + " is already taken. Please choose another free time slot."
             );
         }
 
         String normalizedFirstName = normalizeText(request.getFirstName());
         String normalizedLastName = normalizeText(request.getLastName());
-        String normalizedGrade = normalizeText(request.getGrade()).toUpperCase(AZ_LOCALE);
+        String normalizedGrade = normalizeText(request.getGrade()).toUpperCase(Locale.ROOT);
 
         Reservation reservation = Reservation.builder()
                 .timeSlot(request.getTimeSlot())
@@ -120,12 +118,12 @@ public class ReservationServiceImpl implements ReservationService {
                 normalizedEmail,
                 ReservationStatus.ACTIVE_STATUSES
         ).orElseThrow(() -> new ResourceNotFoundException(
-                "Bu e-poçt ünvanı ilə aktiv rezervasiya tapılmadı."
+                "No active booking was found for this email."
         ));
 
         if (reservation.getStatus() == ReservationStatus.CANCEL_REQUESTED) {
             throw new InvalidOperationException(
-                    "Sizin ləğv müraciətiniz artıq adminə göndərilib və müəllim təsdiqi gözləyir."
+                    "Your cancel request is already sent and waiting for teacher approval."
             );
         }
 
@@ -133,7 +131,7 @@ public class ReservationServiceImpl implements ReservationService {
         boolean lastMatches = reservation.getLastName().equalsIgnoreCase(lastName);
         if (!firstMatches || !lastMatches) {
             throw new InvalidOperationException(
-                    "Daxil edilən ad və soyad bu e-poçt ünvanına aid rezervasiya ilə uyğun gəlmir."
+                    "The first name and last name do not match the booking for this email."
             );
         }
 
@@ -169,7 +167,7 @@ public class ReservationServiceImpl implements ReservationService {
                         .slot(slot)
                         .label(slot.getLabel())
                         .available(true)
-                        .statusLabel("Boşdur")
+                        .statusLabel("Free")
                         .build());
             } else {
                 schedule.add(AdminSlotSummaryResponse.builder()
@@ -178,7 +176,7 @@ public class ReservationServiceImpl implements ReservationService {
                         .available(false)
                         .reservationId(r.getId())
                         .reservationStatus(r.getStatus())
-                        .statusLabel(r.getStatus().getLabelAz())
+                        .statusLabel(r.getStatus().getLabel())
                         .firstName(r.getFirstName())
                         .lastName(r.getLastName())
                         .fullName(r.getFirstName() + " " + r.getLastName())
@@ -212,7 +210,7 @@ public class ReservationServiceImpl implements ReservationService {
         Reservation reservation = getByIdOrThrow(id);
 
         if (reservation.getStatus() != ReservationStatus.PENDING) {
-            throw new InvalidOperationException("Yalnız təsdiq gözləyən rezervasiya təsdiqlənə bilər.");
+            throw new InvalidOperationException("Only a pending booking can be approved.");
         }
 
         reservation.setStatus(ReservationStatus.APPROVED);
@@ -227,7 +225,7 @@ public class ReservationServiceImpl implements ReservationService {
         Reservation reservation = getByIdOrThrow(id);
 
         if (reservation.getStatus() != ReservationStatus.PENDING) {
-            throw new InvalidOperationException("Yalnız təsdiq gözləyən rezervasiya rədd edilə bilər.");
+            throw new InvalidOperationException("Only a pending booking can be rejected.");
         }
 
         reservation.setStatus(ReservationStatus.REJECTED);
@@ -242,7 +240,7 @@ public class ReservationServiceImpl implements ReservationService {
         Reservation reservation = getByIdOrThrow(id);
 
         if (reservation.getStatus() != ReservationStatus.CANCEL_REQUESTED) {
-            throw new InvalidOperationException("Bu rezervasiya üçün aktiv ləğv müraciəti yoxdur.");
+            throw new InvalidOperationException("There is no active cancel request for this booking.");
         }
 
         reservation.setStatus(ReservationStatus.CANCELLED);
@@ -257,7 +255,7 @@ public class ReservationServiceImpl implements ReservationService {
         Reservation reservation = getByIdOrThrow(id);
 
         if (reservation.getStatus() != ReservationStatus.CANCEL_REQUESTED) {
-            throw new InvalidOperationException("Bu rezervasiya üçün aktiv ləğv müraciəti yoxdur.");
+            throw new InvalidOperationException("There is no active cancel request for this booking.");
         }
 
         ReservationStatus restored = reservation.getStatusBeforeCancel() != null
@@ -277,7 +275,7 @@ public class ReservationServiceImpl implements ReservationService {
     @Transactional
     public void deleteReservation(Long id) {
         if (!reservationRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Silinmək istənən rezervasiya tapılmadı (ID: " + id + ").");
+            throw new ResourceNotFoundException("Booking not found (ID: " + id + ").");
         }
         reservationRepository.deleteById(id);
     }
@@ -303,7 +301,7 @@ public class ReservationServiceImpl implements ReservationService {
 
     private Reservation getByIdOrThrow(Long id) {
         return reservationRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Rezervasiya tapılmadı (ID: " + id + ")."));
+                .orElseThrow(() -> new ResourceNotFoundException("Booking not found (ID: " + id + ")."));
     }
 
     private Set<String> getBlockedEmailSet() {
@@ -329,7 +327,7 @@ public class ReservationServiceImpl implements ReservationService {
                 .email(r.getEmail())
                 .grade(r.getGrade())
                 .status(r.getStatus())
-                .statusLabel(r.getStatus().getLabelAz())
+                .statusLabel(r.getStatus().getLabel())
                 .cancelReason(r.getCancelReason())
                 .cancelRequesterName(r.getCancelRequesterName())
                 .cancelRequestedAt(r.getCancelRequestedAt())

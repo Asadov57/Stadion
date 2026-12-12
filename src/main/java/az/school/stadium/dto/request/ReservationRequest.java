@@ -16,23 +16,23 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ReservationRequest {
 
-    @NotNull(message = "Saat aralığı seçilməlidir")
+    @NotNull(message = "Please choose a time slot")
     private TimeSlot timeSlot;
 
-    @NotBlank(message = "Ad sahəsi məcburidir")
-    @Size(min = 2, max = 60, message = "Ad 2 ilə 60 simvol arasında olmalıdır")
+    @NotBlank(message = "First name is required")
+    @Size(min = 2, max = 60, message = "First name must be 2 to 60 letters")
     private String firstName;
 
-    @NotBlank(message = "Soyad sahəsi məcburidir")
-    @Size(min = 2, max = 60, message = "Soyad 2 ilə 60 simvol arasında olmalıdır")
+    @NotBlank(message = "Last name is required")
+    @Size(min = 2, max = 60, message = "Last name must be 2 to 60 letters")
     private String lastName;
 
-    @NotBlank(message = "Məktəb Gmail ünvanı məcburidir")
-    @Email(message = "Düzgün e-poçt ünvanı daxil edin")
-    @Size(max = 120, message = "E-poçt ünvanı maksimum 120 simvol ola bilər")
+    @NotBlank(message = "School email is required")
+    @Email(message = "Please enter a valid email address")
+    @Size(max = 120, message = "Email can be at most 120 characters")
     private String email;
 
-    @NotBlank(message = "Sinif sahəsi məcburidir")
-    @Size(min = 1, max = 20, message = "Sinif 1 ilə 20 simvol arasında olmalıdır")
+    @NotBlank(message = "Class is required")
+    @Size(min = 1, max = 20, message = "Class must be 1 to 20 characters")
     private String grade;
 }

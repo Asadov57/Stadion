@@ -14,8 +14,8 @@
     <groupId>az.school.stadium</groupId>
     <artifactId>school-stadium-reservation</artifactId>
     <version>1.0.0</version>
-    <name>Məktəb Stadionu Rezervasiya Sistemi</name>
-    <description>Məktəb Stadionu Rezervasiya və İdarəetmə Sistemi (Java 21 &amp; Spring Boot 3)</description>
+    <name>School Stadium Booking System</name>
+    <description>School Stadium Booking and Management System (Java 21 &amp; Spring Boot 3)</description>
 
     <properties>
         <java.version>21</java.version>

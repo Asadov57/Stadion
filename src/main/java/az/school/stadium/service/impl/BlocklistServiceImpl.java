@@ -31,10 +31,10 @@ public class BlocklistServiceImpl implements BlocklistService {
         String normalizedEmail = schoolEmailValidator.validateAndNormalize(request.getEmail());
 
         if (blockedStudentRepository.existsByEmailIgnoreCase(normalizedEmail)) {
-            throw new InvalidOperationException("Bu e-poçt ünvanı artıq blok siyahısındadır.");
+            throw new InvalidOperationException("This email is already blocked.");
         }
 
-        // Bloklanan şagirdin aktiv/gözləyən rezervasiyaları varsa, onları ləğv edib saatı boşalt
+        // Cancel any active booking of the blocked student so the slot becomes free
         List<Reservation> activeReservations = reservationRepository.findByEmailIgnoreCaseAndStatusIn(
                 normalizedEmail,
                 ReservationStatus.ACTIVE_STATUSES
@@ -49,7 +49,7 @@ public class BlocklistServiceImpl implements BlocklistService {
         for (Reservation r : activeReservations) {
             r.setStatus(ReservationStatus.CANCELLED);
             if (r.getCancelReason() == null || r.getCancelReason().isBlank()) {
-                r.setCancelReason("Admin tərəfindən bloklandığı üçün ləğv edildi");
+                r.setCancelReason("Cancelled because the student was blocked by admin");
             }
             reservationRepository.save(r);
         }
@@ -70,7 +70,7 @@ public class BlocklistServiceImpl implements BlocklistService {
     @Transactional
     public void unblockStudent(Long id) {
         if (!blockedStudentRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Blok siyahısında belə qeyd tapılmadı (ID: " + id + ").");
+            throw new ResourceNotFoundException("Blocked student not found (ID: " + id + ").");
         }
         blockedStudentRepository.deleteById(id);
     }

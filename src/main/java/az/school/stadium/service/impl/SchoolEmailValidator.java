@@ -20,12 +20,12 @@ public class SchoolEmailValidator {
 
     public String validateAndNormalize(String rawEmail) {
         if (rawEmail == null || rawEmail.isBlank()) {
-            throw new InvalidSchoolEmailException("Məktəb Gmail ünvanı məcburidir.");
+            throw new InvalidSchoolEmailException("School email is required.");
         }
 
         String normalized = rawEmail.trim().toLowerCase(Locale.ROOT);
         if (!STRICT_EMAIL_PATTERN.matcher(normalized).matches()) {
-            throw new InvalidSchoolEmailException("Düzgün e-poçt ünvanı daxil edin.");
+            throw new InvalidSchoolEmailException("Please enter a valid email address.");
         }
 
         String domain = normalized.substring(normalized.lastIndexOf('@') + 1);
@@ -42,7 +42,7 @@ public class SchoolEmailValidator {
                     .reduce((a, b) -> a + ", " + b)
                     .orElse("@std.beu.edu.az");
             throw new InvalidSchoolEmailException(
-                    "Yalnız məktəb e-poçt ünvanı (" + formatted + ") qəbul olunur."
+                    "Only school emails (" + formatted + ") are allowed."
             );
         }
 

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="az" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Məktəb Stadionu — Rezervasiya Sistemi</title>
+    <title>School Stadium — Booking System</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -16,42 +16,42 @@
                 <svg viewBox="0 0 36 36" fill="none"><rect x="2" y="6" width="32" height="24" rx="5" stroke="currentColor" stroke-width="2.4"/><line x1="18" y1="6" x2="18" y2="30" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="4.5" stroke="currentColor" stroke-width="2"/></svg>
             </div>
             <div class="brand-text">
-                <span class="brand-title">Məktəb Stadionu</span>
-                <span class="brand-subtitle">Rezervasiya Sistemi</span>
+                <span class="brand-title">School Stadium</span>
+                <span class="brand-subtitle">Booking System</span>
             </div>
-            <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" type="button" aria-label="Menyunu bağla">
+            <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" type="button" aria-label="Close menu">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
         </div>
 
         <nav class="sidebar-nav">
-            <span class="nav-section-label">BÖLMƏLƏR</span>
+            <span class="nav-section-label">MENU</span>
             <button class="nav-item active" type="button" id="nav-student">
                 <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><circle cx="12" cy="12" r="3"/></svg></span>
-                <span class="nav-label">Stadion Rezervasiyası</span>
+                <span class="nav-label">Stadium Booking</span>
             </button>
             <button class="nav-item" type="button" id="nav-admin">
                 <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-                <span class="nav-label" id="nav-admin-label">Admin Girişi</span>
-                <span class="nav-badge hidden" id="nav-admin-badge">Aktiv</span>
+                <span class="nav-label" id="nav-admin-label">Admin Login</span>
+                <span class="nav-badge hidden" id="nav-admin-badge">Active</span>
             </button>
         </nav>
 
         <div class="sidebar-footer">
             <div class="sidebar-live-card">
                 <div class="sidebar-live-header">
-                    <span class="live-title">Canlı Vəziyyət</span>
+                    <span class="live-title">Live Status</span>
                     <span id="sidebar-status-dot" class="status-dot status-dot--open"></span>
                 </div>
                 <div class="sidebar-live-metric">
-                    <span id="sidebar-status-text" class="sidebar-status-text">Açıqdır</span>
-                    <span id="sidebar-spots-text" class="sidebar-spots-text">8 / 8 boş saat</span>
+                    <span id="sidebar-status-text" class="sidebar-status-text">Open</span>
+                    <span id="sidebar-spots-text" class="sidebar-spots-text">8 / 8 free slots</span>
                 </div>
                 <div class="mini-progress-track"><div id="sidebar-progress-fill" class="mini-progress-fill" style="width:0%"></div></div>
             </div>
             <button id="sidebar-theme-toggle" class="theme-switch-btn" type="button">
                 <span class="theme-switch-icon" id="sidebar-theme-icon"></span>
-                <span id="sidebar-theme-label">Qaranlıq Tema</span>
+                <span id="sidebar-theme-label">Dark Mode</span>
             </button>
         </div>
     </aside>
@@ -59,50 +59,50 @@
     <div class="main-wrapper">
         <header class="topbar">
             <div class="topbar-left">
-                <button id="menu-toggle-btn" class="icon-btn menu-toggle-btn" type="button" aria-label="Menyunu aç">
+                <button id="menu-toggle-btn" class="icon-btn menu-toggle-btn" type="button" aria-label="Open menu">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                 </button>
                 <div class="topbar-heading">
-                    <h1 id="topbar-title" class="topbar-title">Stadion Rezervasiyası</h1>
-                    <p id="topbar-subtitle" class="topbar-subtitle">Saatlıq stadion rezervasiyası (09:00 – 17:00)</p>
+                    <h1 id="topbar-title" class="topbar-title">Stadium Booking</h1>
+                    <p id="topbar-subtitle" class="topbar-subtitle">Hourly stadium booking (09:00 – 17:00)</p>
                 </div>
             </div>
             <div class="topbar-right">
                 <div id="topbar-status-pill" class="status-pill status-pill--open topbar-status-pill">
-                    <span class="pill-dot"></span><span id="topbar-status-label">Açıqdır</span>
+                    <span class="pill-dot"></span><span id="topbar-status-label">Open</span>
                 </div>
                 <button id="topbar-admin-btn" class="btn btn--topbar-admin" type="button">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/></svg>
-                    <span id="topbar-admin-btn-label">Admin Girişi</span>
+                    <span id="topbar-admin-btn-label">Admin Login</span>
                 </button>
-                <button id="global-refresh-btn" class="icon-btn" type="button" title="Yenilə" aria-label="Yenilə">
+                <button id="global-refresh-btn" class="icon-btn" type="button" title="Refresh" aria-label="Refresh">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
                 </button>
-                <button id="topbar-theme-toggle" class="icon-btn" type="button" title="Temanı dəyiş" aria-label="Temanı dəyiş">
+                <button id="topbar-theme-toggle" class="icon-btn" type="button" title="Change theme" aria-label="Change theme">
                     <span id="topbar-theme-icon"></span>
                 </button>
             </div>
         </header>
 
         <main class="content">
-            <!-- ===================== ŞAGİRD BÖLMƏSİ ===================== -->
+            <!-- ===================== STUDENT SECTION ===================== -->
             <section id="view-student" class="view-section active">
                 <div class="hero-banner">
                     <div class="hero-info">
                         <div class="hero-badges">
-                            <span id="hero-status-pill" class="status-pill status-pill--open"><span class="pill-dot"></span><span id="hero-status-label">Açıqdır</span></span>
-                            <span class="hero-capacity-tag">Hər saat üçün yalnız 1 şagird</span>
+                            <span id="hero-status-pill" class="status-pill status-pill--open"><span class="pill-dot"></span><span id="hero-status-label">Open</span></span>
+                            <span class="hero-capacity-tag">Only 1 student per hour</span>
                         </div>
-                        <h2 class="hero-title">Məktəb Stadionu Saatlıq Rezervasiya</h2>
-                        <p id="hero-status-desc" class="hero-desc">Boş saatı seçin, məlumatlarınızı daxil edin. Rezervasiya müəllim tərəfindən təsdiqləndikdən sonra qüvvəyə minir.</p>
+                        <h2 class="hero-title">School Stadium Hourly Booking</h2>
+                        <p id="hero-status-desc" class="hero-desc">Choose a free time slot and enter your details. Your booking becomes active after teacher approval.</p>
                         <p id="hero-status-note" class="hero-note hidden"></p>
                     </div>
                     <div class="hero-counter-card">
-                        <span class="counter-caption">Canlı Göstərici</span>
-                        <div id="live-remaining-display" class="counter-main">Boş saat sayı: <strong id="free-slots-number">8</strong> / <span id="total-slots-number">8</span></div>
+                        <span class="counter-caption">Live Counter</span>
+                        <div id="live-remaining-display" class="counter-main">Free time slots: <strong id="free-slots-number">8</strong> / <span id="total-slots-number">8</span></div>
                         <div class="counter-sub">
-                            <span>Təsdiqlənib: <strong id="approved-count-number">0</strong></span>
-                            <span>Gözləyir: <strong id="pending-count-number">0</strong></span>
+                            <span>Approved: <strong id="approved-count-number">0</strong></span>
+                            <span>Waiting: <strong id="pending-count-number">0</strong></span>
                         </div>
                         <div id="slot-segments" class="slot-segments"></div>
                     </div>
@@ -112,10 +112,10 @@
                     <div class="card">
                         <div class="card-header">
                             <div>
-                                <h3 class="card-title">1. Saat Seçin</h3>
-                                <p class="card-subtitle">09:00 – 17:00 arası, hər saat üçün 1 nəfər</p>
+                                <h3 class="card-title">1. Choose a Time Slot</h3>
+                                <p class="card-subtitle">From 09:00 to 17:00, 1 student per hour</p>
                             </div>
-                            <span id="form-state-badge" class="badge badge--green">Rezervasiya Açıqdır</span>
+                            <span id="form-state-badge" class="badge badge--green">Booking Open</span>
                         </div>
                         <div id="slot-grid" class="slot-grid"></div>
 
@@ -125,39 +125,39 @@
                         </div>
 
                         <form id="reservation-form" class="stadium-form form-spaced" novalidate>
-                            <h3 class="card-title">2. Məlumatlarınızı Daxil Edin</h3>
-                            <div class="selected-slot-box" id="selected-slot-box">Saat seçilməyib</div>
+                            <h3 class="card-title">2. Enter Your Details</h3>
+                            <div class="selected-slot-box" id="selected-slot-box">No time slot selected</div>
                             <span class="field-error" id="error-timeSlot"></span>
                             <div id="form-global-error" class="inline-alert inline-alert--error hidden"></div>
 
                             <div class="form-row-2">
                                 <div class="form-group">
-                                    <label for="firstName" class="form-label">Ad <span class="required-star">*</span></label>
+                                    <label for="firstName" class="form-label">First Name <span class="required-star">*</span></label>
                                     <input type="text" id="firstName" name="firstName" class="form-input" maxlength="60" autocomplete="given-name">
                                     <span class="field-error" id="error-firstName"></span>
                                 </div>
                                 <div class="form-group">
-                                    <label for="lastName" class="form-label">Soyad <span class="required-star">*</span></label>
+                                    <label for="lastName" class="form-label">Last Name <span class="required-star">*</span></label>
                                     <input type="text" id="lastName" name="lastName" class="form-input" maxlength="60" autocomplete="family-name">
                                     <span class="field-error" id="error-lastName"></span>
                                 </div>
                             </div>
                             <div class="form-row-2">
                                 <div class="form-group">
-                                    <label for="email" class="form-label">Məktəb Gmaili <span class="required-star">*</span></label>
+                                    <label for="email" class="form-label">School Email <span class="required-star">*</span></label>
                                     <input type="email" id="email" name="email" class="form-input" maxlength="120" autocomplete="email">
-                                    <span class="field-hint">Yalnız @std.beu.edu.az ünvanları qəbul olunur</span>
+                                    <span class="field-hint">Only @std.beu.edu.az emails are allowed</span>
                                     <span class="field-error" id="error-email"></span>
                                 </div>
                                 <div class="form-group">
-                                    <label for="grade" class="form-label">Sinif <span class="required-star">*</span></label>
+                                    <label for="grade" class="form-label">Class <span class="required-star">*</span></label>
                                     <input type="text" id="grade" name="grade" class="form-input" maxlength="20" autocomplete="off">
                                     <span class="field-error" id="error-grade"></span>
                                 </div>
                             </div>
                             <button type="submit" id="submit-reservation-btn" class="btn btn--primary btn--full">
                                 <span class="btn-spinner hidden" id="submit-spinner"></span>
-                                <span id="submit-btn-text">Rezervasiya Göndər</span>
+                                <span id="submit-btn-text">Send Booking</span>
                             </button>
                         </form>
                     </div>
@@ -165,59 +165,59 @@
                     <div class="card">
                         <div class="card-header">
                             <div>
-                                <h3 class="card-title">Rezervasiyanı Ləğv Et</h3>
-                                <p class="card-subtitle">Gələ bilməyəcəksinizsə, səbəbi yazın — müəllim təsdiqlədikdən sonra ləğv olunacaq</p>
+                                <h3 class="card-title">Cancel Booking</h3>
+                                <p class="card-subtitle">If you cannot come, write your reason. The teacher will check and approve it.</p>
                             </div>
                         </div>
                         <form id="cancel-form" class="stadium-form" novalidate>
                             <div id="cancel-global-error" class="inline-alert inline-alert--error hidden"></div>
                             <div class="form-row-2">
                                 <div class="form-group">
-                                    <label for="cancelFirstName" class="form-label">Ad <span class="required-star">*</span></label>
+                                    <label for="cancelFirstName" class="form-label">First Name <span class="required-star">*</span></label>
                                     <input type="text" id="cancelFirstName" class="form-input" maxlength="60">
                                 </div>
                                 <div class="form-group">
-                                    <label for="cancelLastName" class="form-label">Soyad <span class="required-star">*</span></label>
+                                    <label for="cancelLastName" class="form-label">Last Name <span class="required-star">*</span></label>
                                     <input type="text" id="cancelLastName" class="form-input" maxlength="60">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="cancelEmail" class="form-label">Məktəb Gmaili <span class="required-star">*</span></label>
+                                <label for="cancelEmail" class="form-label">School Email <span class="required-star">*</span></label>
                                 <input type="email" id="cancelEmail" class="form-input" maxlength="120">
                             </div>
                             <div class="form-group">
-                                <label for="cancelReason" class="form-label">Səbəb / Adminə mesaj <span class="required-star">*</span></label>
+                                <label for="cancelReason" class="form-label">Reason / Message to Admin <span class="required-star">*</span></label>
                                 <textarea id="cancelReason" class="form-input form-textarea" maxlength="500" rows="4"></textarea>
                             </div>
-                            <button type="submit" id="cancel-submit-btn" class="btn btn--outline-danger btn--full">Ləğv Müraciəti Göndər</button>
+                            <button type="submit" id="cancel-submit-btn" class="btn btn--outline-danger btn--full">Send Cancel Request</button>
                         </form>
                     </div>
                 </div>
             </section>
 
-            <!-- ===================== ADMIN BÖLMƏSİ ===================== -->
+            <!-- ===================== ADMIN SECTION ===================== -->
             <section id="view-admin" class="view-section">
                 <div id="admin-login-section" class="admin-login-wrapper">
                     <div class="card admin-login-card">
-                        <h2 class="login-title">Admin Girişi</h2>
-                        <p class="login-subtitle">Rezervasiyaları təsdiqləmək və idarə etmək üçün daxil olun.</p>
+                        <h2 class="login-title">Admin Login</h2>
+                        <p class="login-subtitle">Log in to approve bookings and manage the stadium.</p>
                         <form id="admin-login-form" class="stadium-form" novalidate>
                             <div id="admin-login-error" class="inline-alert inline-alert--error hidden"></div>
                             <div class="form-group">
-                                <label for="adminUsername" class="form-label">İstifadəçi adı</label>
+                                <label for="adminUsername" class="form-label">Username</label>
                                 <input type="text" id="adminUsername" class="form-input" autocomplete="username">
                             </div>
                             <div class="form-group">
-                                <label for="adminPassword" class="form-label">Şifrə</label>
+                                <label for="adminPassword" class="form-label">Password</label>
                                 <div class="password-input-wrap">
                                     <input type="password" id="adminPassword" class="form-input" autocomplete="current-password">
-                                    <button type="button" id="toggle-password-btn" class="password-toggle-btn" aria-label="Şifrəni göstər">
+                                    <button type="button" id="toggle-password-btn" class="password-toggle-btn" aria-label="Show password">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                                     </button>
                                 </div>
                             </div>
                             <button type="submit" id="admin-login-btn" class="btn btn--primary btn--full">
-                                <span class="btn-spinner hidden" id="admin-login-spinner"></span><span>Daxil Ol</span>
+                                <span class="btn-spinner hidden" id="admin-login-spinner"></span><span>Log In</span>
                             </button>
                         </form>
                     </div>
@@ -228,36 +228,36 @@
                         <div class="admin-identity">
                             <span class="admin-avatar">A</span>
                             <div>
-                                <div class="admin-welcome">Xoş gəlmisiniz, <strong id="admin-username-display"></strong></div>
-                                <div class="admin-role-text">Müəllim / Admin Paneli</div>
+                                <div class="admin-welcome">Welcome, <strong id="admin-username-display"></strong></div>
+                                <div class="admin-role-text">Teacher / Admin Panel</div>
                             </div>
                         </div>
                         <div class="admin-session-actions">
-                            <button type="button" id="admin-refresh-btn" class="btn btn--ghost btn--sm">Yenilə</button>
-                            <button type="button" id="admin-logout-btn" class="btn btn--outline-danger btn--sm">Çıxış</button>
+                            <button type="button" id="admin-refresh-btn" class="btn btn--ghost btn--sm">Refresh</button>
+                            <button type="button" id="admin-logout-btn" class="btn btn--outline-danger btn--sm">Log Out</button>
                         </div>
                     </div>
 
                     <div class="kpi-grid kpi-grid--4">
-                        <div class="kpi-card"><span class="kpi-label">Boş Saatlar</span><div class="kpi-value kpi-value--green" id="kpi-free">8</div><span class="kpi-foot">8 saatdan</span></div>
-                        <div class="kpi-card"><span class="kpi-label">Təsdiq Gözləyən</span><div class="kpi-value kpi-value--amber" id="kpi-pending">0</div><span class="kpi-foot">Yeni rezervasiya</span></div>
-                        <div class="kpi-card"><span class="kpi-label">Ləğv Müraciətləri</span><div class="kpi-value kpi-value--red" id="kpi-cancel">0</div><span class="kpi-foot">Şagird mesajları</span></div>
-                        <div class="kpi-card"><span class="kpi-label">Bloklananlar</span><div class="kpi-value" id="kpi-blocked">0</div><span class="kpi-foot">Gmail ünvanı</span></div>
+                        <div class="kpi-card"><span class="kpi-label">Free Slots</span><div class="kpi-value kpi-value--green" id="kpi-free">8</div><span class="kpi-foot">out of 8 hours</span></div>
+                        <div class="kpi-card"><span class="kpi-label">Waiting Approval</span><div class="kpi-value kpi-value--amber" id="kpi-pending">0</div><span class="kpi-foot">New bookings</span></div>
+                        <div class="kpi-card"><span class="kpi-label">Cancel Requests</span><div class="kpi-value kpi-value--red" id="kpi-cancel">0</div><span class="kpi-foot">Student messages</span></div>
+                        <div class="kpi-card"><span class="kpi-label">Blocked</span><div class="kpi-value" id="kpi-blocked">0</div><span class="kpi-foot">School emails</span></div>
                     </div>
 
                     <div class="card">
                         <div class="card-header table-card-header">
                             <div>
-                                <h3 class="card-title">Saatlıq Rezerv Cədvəli (09:00 – 17:00)</h3>
-                                <p class="card-subtitle">Rezervasiyaları və ləğv müraciətlərini təsdiqləyin və ya rədd edin</p>
+                                <h3 class="card-title">Hourly Schedule (09:00 – 17:00)</h3>
+                                <p class="card-subtitle">Approve or reject bookings and cancel requests</p>
                             </div>
-                            <button type="button" id="reset-all-btn" class="btn btn--danger btn--sm">Bütün Rezervləri Sıfırla</button>
+                            <button type="button" id="reset-all-btn" class="btn btn--danger btn--sm">Reset All Bookings</button>
                         </div>
                         <div class="table-responsive">
                             <table class="data-table">
                                 <thead>
                                 <tr>
-                                    <th>Saat</th><th>Ad Soyad</th><th>Sinif</th><th>Məktəb Gmaili</th><th>Status</th><th>Ləğv səbəbi</th><th class="th-actions">Əməliyyat</th>
+                                    <th>Time</th><th>Full Name</th><th>Class</th><th>School Email</th><th>Status</th><th>Cancel Reason</th><th class="th-actions">Action</th>
                                 </tr>
                                 </thead>
                                 <tbody id="admin-schedule-tbody"></tbody>
@@ -269,24 +269,24 @@
                         <div class="card">
                             <div class="card-header">
                                 <div>
-                                    <h3 class="card-title">Şagird / Gmail Bloklama</h3>
-                                    <p class="card-subtitle">Bloklanan şagird yenidən rezerv edə bilməz</p>
+                                    <h3 class="card-title">Block Student / Email</h3>
+                                    <p class="card-subtitle">Blocked students cannot book again</p>
                                 </div>
                             </div>
                             <form id="block-form" class="stadium-form" novalidate>
                                 <div class="form-group">
-                                    <label for="blockEmail" class="form-label">Məktəb Gmaili <span class="required-star">*</span></label>
+                                    <label for="blockEmail" class="form-label">School Email <span class="required-star">*</span></label>
                                     <input type="email" id="blockEmail" class="form-input" maxlength="120">
                                 </div>
                                 <div class="form-group">
-                                    <label for="blockFullName" class="form-label">Ad Soyad</label>
+                                    <label for="blockFullName" class="form-label">Full Name</label>
                                     <input type="text" id="blockFullName" class="form-input" maxlength="120">
                                 </div>
                                 <div class="form-group">
-                                    <label for="blockReason" class="form-label">Səbəb</label>
+                                    <label for="blockReason" class="form-label">Reason</label>
                                     <input type="text" id="blockReason" class="form-input" maxlength="300">
                                 </div>
-                                <button type="submit" class="btn btn--danger">Blokla</button>
+                                <button type="submit" class="btn btn--danger">Block</button>
                             </form>
                             <div id="blocked-list" class="blocked-list"></div>
                         </div>
@@ -294,34 +294,34 @@
                         <div class="card">
                             <div class="card-header">
                                 <div>
-                                    <h3 class="card-title">Stadion Statusu</h3>
-                                    <p class="card-subtitle">Açıqdır / Təmirdədir / Bağlıdır</p>
+                                    <h3 class="card-title">Stadium Status</h3>
+                                    <p class="card-subtitle">Open / Under Maintenance / Closed</p>
                                 </div>
                             </div>
                             <div class="status-selector-grid status-selector-grid--stack">
-                                <button type="button" class="status-option status-option--open" data-status="OPEN"><span class="status-option-dot"></span><span class="status-option-body"><strong>Açıqdır</strong><small>Rezervasiya qəbul olunur</small></span></button>
-                                <button type="button" class="status-option status-option--maintenance" data-status="MAINTENANCE"><span class="status-option-dot"></span><span class="status-option-body"><strong>Təmirdədir</strong><small>Müvəqqəti bağlıdır</small></span></button>
-                                <button type="button" class="status-option status-option--closed" data-status="CLOSED"><span class="status-option-dot"></span><span class="status-option-body"><strong>Bağlıdır</strong><small>Rezervasiya dayandırılıb</small></span></button>
+                                <button type="button" class="status-option status-option--open" data-status="OPEN"><span class="status-option-dot"></span><span class="status-option-body"><strong>Open</strong><small>Students can book time slots</small></span></button>
+                                <button type="button" class="status-option status-option--maintenance" data-status="MAINTENANCE"><span class="status-option-dot"></span><span class="status-option-body"><strong>Under Maintenance</strong><small>Closed for repair work</small></span></button>
+                                <button type="button" class="status-option status-option--closed" data-status="CLOSED"><span class="status-option-dot"></span><span class="status-option-body"><strong>Closed</strong><small>Bookings are stopped</small></span></button>
                             </div>
                             <div class="form-group">
-                                <label for="adminStatusNote" class="form-label">Əlavə qeyd</label>
+                                <label for="adminStatusNote" class="form-label">Extra Note</label>
                                 <input type="text" id="adminStatusNote" class="form-input" maxlength="255">
                             </div>
-                            <button type="button" id="save-status-btn" class="btn btn--primary btn--full form-spaced-top">Statusu Yadda Saxla</button>
+                            <button type="button" id="save-status-btn" class="btn btn--primary btn--full form-spaced-top">Save Status</button>
                         </div>
                     </div>
 
                     <div class="card">
                         <div class="card-header">
                             <div>
-                                <h3 class="card-title">Rezervasiya Tarixçəsi</h3>
-                                <p class="card-subtitle">Bütün müraciətlər (rədd və ləğv edilənlər daxil)</p>
+                                <h3 class="card-title">Booking History</h3>
+                                <p class="card-subtitle">All requests, including rejected and cancelled ones</p>
                             </div>
                         </div>
                         <div class="table-responsive">
                             <table class="data-table">
                                 <thead>
-                                <tr><th>Saat</th><th>Ad Soyad</th><th>Sinif</th><th>Məktəb Gmaili</th><th>Status</th><th>Tarix</th><th class="th-actions">Əməliyyat</th></tr>
+                                <tr><th>Time</th><th>Full Name</th><th>Class</th><th>School Email</th><th>Status</th><th>Date</th><th class="th-actions">Action</th></tr>
                                 </thead>
                                 <tbody id="admin-history-tbody"></tbody>
                             </table>
@@ -335,11 +335,11 @@
 
 <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
-        <h3 id="modal-title" class="modal-title">Təsdiqləmə</h3>
+        <h3 id="modal-title" class="modal-title">Confirm</h3>
         <p id="modal-message" class="modal-message"></p>
         <div class="modal-actions">
-            <button type="button" id="modal-cancel-btn" class="btn btn--ghost">İmtina</button>
-            <button type="button" id="modal-confirm-btn" class="btn btn--danger">Təsdiqlə</button>
+            <button type="button" id="modal-cancel-btn" class="btn btn--ghost">Cancel</button>
+            <button type="button" id="modal-confirm-btn" class="btn btn--danger">Confirm</button>
         </div>
     </div>
 </div>

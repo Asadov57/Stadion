@@ -35,7 +35,7 @@ public class AdminAuthController {
         String token = (String) request.getAttribute(AdminAuthInterceptor.ADMIN_TOKEN_ATTRIBUTE);
         adminAuthService.logout(token);
         return ResponseEntity.ok(ApiMessageResponse.builder()
-                .message("Admin sessiyasından uğurla çıxış edildi.")
+                .message("You logged out of the admin panel.")
                 .timestamp(LocalDateTime.now())
                 .build());
     }

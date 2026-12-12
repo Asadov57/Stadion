@@ -1,5 +1,5 @@
 ---
-title: Məktəb Stadionu Rezervasiya Sistemi
+title: School Stadium Booking System
 emoji: ⚽
 colorFrom: green
 colorTo: blue
@@ -8,35 +8,39 @@ app_port: 7860
 pinned: false
 ---
 
-# Məktəb Stadionu Rezervasiya və İdarəetmə Sistemi
+# School Stadium Booking and Management System
 
-Java 21, Spring Boot 3, PostgreSQL (və ehtiyat H2 profili), HTML5, CSS3 və saf Vanilla JavaScript ilə qurulmuş tam funksional (Full-Stack) stadion rezervasiya tətbiqi.
+A full-stack web app built with Java 21, Spring Boot 3, PostgreSQL (plus a backup H2 profile), HTML5, CSS3, and plain Vanilla JavaScript.
 
-## Əsas Xüsusiyyətlər
-- **Saatlıq rezervasiya (`09:00 – 17:00`):** 1 saatlıq 8 interval, hər saat üçün yalnız 1 unikal şagird.
-- **Təkrar rezervasiyanın avtomatik rəddi:** Eyni şagird digər saat üçün ikinci dəfə müraciət edərsə, sistem avtomatik rədd edir.
-- **Məktəb e-poçt yoxlaması:** Yalnız `@std.beu.edu.az` ünvanları qəbul olunur.
-- **Müəllim / Admin təsdiqi:** Həm rezervasiya, həm də şagirdin səbəb yazaraq göndərdiyi ləğv müraciəti admin təsdiqindən keçir.
-- **Şagird / E-poçt bloklama:** Admin istədiyi şagirdi bloklaya və bloku aça bilər.
-- **Stadion statusu:** `Açıqdır`, `Təmirdədir`, `Bağlıdır` statuslarının canlı idarəedilməsi.
-- **Dizayn:** Light/Dark tema dəstəyi, mobil uyğunluq və tam Azərbaycan dili.
+## Main Features
+- **Hourly Time Slots (09:00 – 17:00):** 8 one-hour slots. Only 1 student can book each slot.
+- **One Slot Per Student:** If the same student tries to book a second slot, the system automatically rejects it.
+- **School Email Check:** Only `@std.beu.edu.az` school emails are allowed.
+- **Teacher / Admin Approval:** Both new bookings and cancel requests (with a message from the student) must be approved by the teacher.
+- **Block Students / Emails:** The admin can block any student or email so they cannot book again, and unblock them later.
+- **Stadium Status:** Live switch between `Open`, `Under Maintenance`, and `Closed`.
+- **Clean Design:** Light/Dark theme, mobile-friendly layout, and sidebar menu.
 
-## Lokal İşə Salma
+## Run Locally
 
-1. `application-local.properties.example` faylını `application-local.properties` adı ilə kopyalayın və öz PostgreSQL + Admin məlumatlarınızı daxil edin (`application-local.properties` Git-dən kənarda saxlanılır).
-2. PostgreSQL-də verilənlər bazasını yaradın (cədvəllər avtomatik yaranır).
-3. Layihəni yığın və işə salın:
+1. Copy `application-local.properties.example` to `application-local.properties` and enter your PostgreSQL and Admin details (`application-local.properties` is ignored by Git).
+2. Create a PostgreSQL database (the tables are created automatically).
+3. Build and run:
    ```powershell
    mvn clean package
    java -jar target\school-stadium-reservation-1.0.0.jar
    ```
-   *(və ya Windows-da `start.bat` faylına iki dəfə klikləyin)*
+   *(Or double-click `start.bat` on Windows)*
 
-## İnternetdə Yayımlama (Hugging Face Spaces + Neon.tech)
-1. [Neon.tech](https://neon.tech) saytında pulsuz PostgreSQL bazası yaradın və `Connection string` (`postgresql://...`) linkini kopyalayın.
-2. [Hugging Face Spaces](https://huggingface.co/new-space) səhifəsində `SDK: Docker` seçib Space yaradın.
-3. Space-in **Settings → Variables and secrets → New secret** bölməsində 3 sirr (secret) əlavə edin:
-   - `DATABASE_URL` = Neon.tech connection string
-   - `ADMIN_USERNAME` = istədiyiniz admin adı
-   - `ADMIN_PASSWORD` = istədiyiniz admin şifrəsi
-4. Bu repozitoriyanı Space-ə push edin — saytınız avtomatik `https://<istifadeci>-<space>.hf.space` ünvanında açılacaq.
+4. Open in your browser:
+   - Main page: `http://localhost:8080`
+   - Admin login: `http://localhost:8080/#admin`
+
+## Deploy Online (Render.com + Neon.tech)
+1. Create a free PostgreSQL database on [Neon.tech](https://neon.tech) and copy the `Connection string` (`postgresql://...`).
+2. Create a free Docker **Web Service** on [Render.com](https://render.com) connected to this GitHub repository (`Health Check Path: /api/health`).
+3. Add 3 **Environment Variables**:
+   - `DATABASE_URL` = your Neon.tech connection string
+   - `ADMIN_USERNAME` = your admin username
+   - `ADMIN_PASSWORD` = your admin password
+4. Click **Deploy Web Service** — your live `https://...onrender.com` website will be ready in a few minutes.

@@ -14,14 +14,14 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class BlockStudentRequest {
 
-    @NotBlank(message = "Bloklanacaq e-poçt ünvanı məcburidir")
-    @Email(message = "Düzgün e-poçt ünvanı daxil edin")
-    @Size(max = 120, message = "E-poçt ünvanı maksimum 120 simvol ola bilər")
+    @NotBlank(message = "Email to block is required")
+    @Email(message = "Please enter a valid email address")
+    @Size(max = 120, message = "Email can be at most 120 characters")
     private String email;
 
-    @Size(max = 120, message = "Ad və soyad maksimum 120 simvol ola bilər")
+    @Size(max = 120, message = "Full name can be at most 120 characters")
     private String fullName;
 
-    @Size(max = 300, message = "Səbəb maksimum 300 simvol ola bilər")
+    @Size(max = 300, message = "Reason can be at most 300 characters")
     private String reason;
 }

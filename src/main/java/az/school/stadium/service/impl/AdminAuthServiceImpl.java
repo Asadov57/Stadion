@@ -30,7 +30,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     public AdminLoginResponse login(AdminLoginRequest request) {
         if (adminProperties.getUsername() == null || adminProperties.getUsername().isBlank()
                 || adminProperties.getPassword() == null || adminProperties.getPassword().isBlank()) {
-            throw new UnauthorizedException("Admin giriş məlumatları konfiqurasiya edilməyib.");
+            throw new UnauthorizedException("Admin login details are not set up.");
         }
 
         String providedUsername = request.getUsername() == null ? "" : request.getUsername().trim();
@@ -40,7 +40,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
         boolean passwordMatches = constantTimeEquals(providedPassword, adminProperties.getPassword());
 
         if (!usernameMatches || !passwordMatches) {
-            throw new UnauthorizedException("İstifadəçi adı və ya şifrə yanlışdır.");
+            throw new UnauthorizedException("Wrong username or password.");
         }
 
         cleanupExpiredSessions();
@@ -55,7 +55,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
                 .token(token)
                 .username(adminProperties.getUsername())
                 .expiresAt(expiresAt)
-                .message("Admin panelinə uğurla daxil oldunuz.")
+                .message("You logged in to the admin panel.")
                 .build();
     }
 

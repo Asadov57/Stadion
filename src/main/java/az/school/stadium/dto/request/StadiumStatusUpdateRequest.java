@@ -14,9 +14,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class StadiumStatusUpdateRequest {
 
-    @NotNull(message = "Stadion statusu seçilməlidir")
+    @NotNull(message = "Please choose a stadium status")
     private StadiumStatus status;
 
-    @Size(max = 255, message = "Status qeydi maksimum 255 simvol ola bilər")
+    @Size(max = 255, message = "Note can be at most 255 characters")
     private String statusNote;
 }

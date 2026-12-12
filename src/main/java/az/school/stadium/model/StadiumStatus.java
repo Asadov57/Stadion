@@ -6,10 +6,10 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum StadiumStatus {
-    OPEN("Açıqdır", "Stadion qeydiyyat və oyun üçün açıqdır."),
-    MAINTENANCE("Təmirdədir", "Stadion hazırda təmir və texniki baxış işləri səbəbindən müvəqqəti bağlıdır."),
-    CLOSED("Bağlıdır", "Stadion hazırda bağlıdır və yeni rezervasiya qəbul edilmir.");
+    OPEN("Open", "The stadium is open for booking and playing."),
+    MAINTENANCE("Under Maintenance", "The stadium is closed right now for repair work."),
+    CLOSED("Closed", "The stadium is closed. New bookings are not open.");
 
-    private final String labelAz;
-    private final String defaultDescriptionAz;
+    private final String label;
+    private final String defaultDescription;
 }

@@ -12,9 +12,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class AdminLoginRequest {
 
-    @NotBlank(message = "İstifadəçi adı məcburidir")
+    @NotBlank(message = "Username is required")
     private String username;
 
-    @NotBlank(message = "Şifrə məcburidir")
+    @NotBlank(message = "Password is required")
     private String password;
 }
