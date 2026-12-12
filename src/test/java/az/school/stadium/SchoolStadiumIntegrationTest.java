@@ -169,6 +169,10 @@ class SchoolStadiumIntegrationTest {
 
     @Test
     void shouldProtectAdminEndpointsAndManageStatus() throws Exception {
+        mockMvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status", is("UP")));
+
         mockMvc.perform(get("/api/admin/schedule")).andExpect(status().isUnauthorized());
 
         mockMvc.perform(post("/api/admin/login")

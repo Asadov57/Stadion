@@ -25,3 +25,12 @@ Java 21, Spring Boot 3, PostgreSQL (və ehtiyat H2 profili), HTML5, CSS3 və saf
 4. Brauzerdə açın:
    - Əsas səhifə: `http://localhost:8080`
    - Admin girişi: `http://localhost:8080/#admin`
+
+## İnternetdə Yayımlama (Render.com + Neon.tech)
+1. [Neon.tech](https://neon.tech) saytında pulsuz PostgreSQL layihəsi yaradın və `Connection string` (`postgresql://...`) linkini kopyalayın.
+2. [Render.com](https://render.com) saytında **New + → Web Service** seçib bu GitHub repozitoriyasını qoşun (`Runtime: Docker`, `Instance Type: Free`, `Health Check Path: /api/health`).
+3. **Environment Variables** bölməsində 3 dəyişən əlavə edin:
+   - `DATABASE_URL` = Neon.tech connection string
+   - `ADMIN_USERNAME` = istədiyiniz admin adı
+   - `ADMIN_PASSWORD` = istədiyiniz admin şifrəsi
+4. **Deploy Web Service** basın — bir neçə dəqiqəyə `https://...onrender.com` ünvanınız aktiv olacaq.

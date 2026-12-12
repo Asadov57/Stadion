@@ -24,6 +24,11 @@ public class PublicStadiumController {
     private final StadiumService stadiumService;
     private final ReservationService reservationService;
 
+    @GetMapping("/health")
+    public ResponseEntity<java.util.Map<String, String>> health() {
+        return ResponseEntity.ok(java.util.Map.of("status", "UP"));
+    }
+
     @GetMapping("/stadium/summary")
     public ResponseEntity<StadiumSummaryResponse> getStadiumSummary() {
         return ResponseEntity.ok(stadiumService.getStadiumSummary());
