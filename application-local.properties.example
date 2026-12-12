@@ -1,0 +1,9 @@
+# Bu faylı "application-local.properties" adı ilə kopyalayın və öz məlumatlarınızı yazın.
+# "application-local.properties" faylı .gitignore daxilindədir və GitHub-a yüklənmir.
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/your_database_name
+spring.datasource.username=your_db_username
+spring.datasource.password=your_db_password
+
+admin.username=your_admin_username
+admin.password=your_admin_password

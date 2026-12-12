@@ -1,0 +1,33 @@
+# Maven build outputs
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# Local secrets (never push to GitHub)
+application-local.properties
+src/main/resources/application-local.properties
+.env
+
+# Local H2 database files
+data/
+*.mv.db
+*.trace.db
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
