@@ -55,7 +55,7 @@ public class DatabaseUrlEnvironmentPostProcessor implements EnvironmentPostProce
 
             int port = uri.getPort();
             String path = uri.getPath() == null ? "" : uri.getPath();
-            String query = uri.getRawQuery();
+            String query = sanitizeQuery(uri.getRawQuery());
 
             StringBuilder jdbcUrl = new StringBuilder("jdbc:postgresql://").append(host);
             if (port > 0) {
@@ -81,6 +81,27 @@ public class DatabaseUrlEnvironmentPostProcessor implements EnvironmentPostProce
             // Fall back to standard Spring properties
         }
         return props;
+    }
+
+    private static String sanitizeQuery(String rawQuery) {
+        if (rawQuery == null || rawQuery.isBlank()) {
+            return null;
+        }
+        StringBuilder cleaned = new StringBuilder();
+        for (String param : rawQuery.split("&")) {
+            if (param.isBlank()) {
+                continue;
+            }
+            String key = param.contains("=") ? param.substring(0, param.indexOf('=')) : param;
+            if ("channel_binding".equalsIgnoreCase(key)) {
+                continue;
+            }
+            if (!cleaned.isEmpty()) {
+                cleaned.append('&');
+            }
+            cleaned.append(param);
+        }
+        return cleaned.toString();
     }
 
     private static String decode(String value) {

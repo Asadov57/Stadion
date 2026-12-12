@@ -11,7 +11,7 @@ class DatabaseUrlEnvironmentPostProcessorTest {
 
     @Test
     void shouldParseNeonPostgresqlUrlWithCredentialsAndSsl() {
-        String neonUrl = "postgresql://neondb_owner:p%40ss123@ep-cool-field-1234.eu-central-1.aws.neon.tech/neondb?sslmode=require";
+        String neonUrl = "postgresql://neondb_owner:p%40ss123@ep-cool-field-1234.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
 
         Map<String, Object> parsed = DatabaseUrlEnvironmentPostProcessor.parsePostgresUri(neonUrl);
 

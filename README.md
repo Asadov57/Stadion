@@ -1,3 +1,13 @@
+---
+title: Məktəb Stadionu Rezervasiya Sistemi
+emoji: ⚽
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Məktəb Stadionu Rezervasiya və İdarəetmə Sistemi
 
 Java 21, Spring Boot 3, PostgreSQL (və ehtiyat H2 profili), HTML5, CSS3 və saf Vanilla JavaScript ilə qurulmuş tam funksional (Full-Stack) stadion rezervasiya tətbiqi.
@@ -11,7 +21,7 @@ Java 21, Spring Boot 3, PostgreSQL (və ehtiyat H2 profili), HTML5, CSS3 və saf
 - **Stadion statusu:** `Açıqdır`, `Təmirdədir`, `Bağlıdır` statuslarının canlı idarəedilməsi.
 - **Dizayn:** Light/Dark tema dəstəyi, mobil uyğunluq və tam Azərbaycan dili.
 
-## Quraşdırma və İşə Salma
+## Lokal İşə Salma
 
 1. `application-local.properties.example` faylını `application-local.properties` adı ilə kopyalayın və öz PostgreSQL + Admin məlumatlarınızı daxil edin (`application-local.properties` Git-dən kənarda saxlanılır).
 2. PostgreSQL-də verilənlər bazasını yaradın (cədvəllər avtomatik yaranır).
@@ -22,15 +32,11 @@ Java 21, Spring Boot 3, PostgreSQL (və ehtiyat H2 profili), HTML5, CSS3 və saf
    ```
    *(və ya Windows-da `start.bat` faylına iki dəfə klikləyin)*
 
-4. Brauzerdə açın:
-   - Əsas səhifə: `http://localhost:8080`
-   - Admin girişi: `http://localhost:8080/#admin`
-
-## İnternetdə Yayımlama (Render.com + Neon.tech)
-1. [Neon.tech](https://neon.tech) saytında pulsuz PostgreSQL layihəsi yaradın və `Connection string` (`postgresql://...`) linkini kopyalayın.
-2. [Render.com](https://render.com) saytında **New + → Web Service** seçib bu GitHub repozitoriyasını qoşun (`Runtime: Docker`, `Instance Type: Free`, `Health Check Path: /api/health`).
-3. **Environment Variables** bölməsində 3 dəyişən əlavə edin:
+## İnternetdə Yayımlama (Hugging Face Spaces + Neon.tech)
+1. [Neon.tech](https://neon.tech) saytında pulsuz PostgreSQL bazası yaradın və `Connection string` (`postgresql://...`) linkini kopyalayın.
+2. [Hugging Face Spaces](https://huggingface.co/new-space) səhifəsində `SDK: Docker` seçib Space yaradın.
+3. Space-in **Settings → Variables and secrets → New secret** bölməsində 3 sirr (secret) əlavə edin:
    - `DATABASE_URL` = Neon.tech connection string
    - `ADMIN_USERNAME` = istədiyiniz admin adı
    - `ADMIN_PASSWORD` = istədiyiniz admin şifrəsi
-4. **Deploy Web Service** basın — bir neçə dəqiqəyə `https://...onrender.com` ünvanınız aktiv olacaq.
+4. Bu repozitoriyanı Space-ə push edin — saytınız avtomatik `https://<istifadeci>-<space>.hf.space` ünvanında açılacaq.

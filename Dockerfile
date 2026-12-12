@@ -13,17 +13,18 @@ COPY src ./src
 RUN mvn -B -q clean package -DskipTests
 
 # ============================================================
-# Stage 2: Lightweight JRE 21 Runtime (Render 512MB RAM friendly)
+# Stage 2: Lightweight JRE 21 Runtime (Hugging Face Spaces / Docker)
 # ============================================================
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-# Run as non-root user
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+# Hugging Face Spaces runs containers with UID 1000
+RUN adduser -D -u 1000 user
 COPY --from=builder /app/target/*.jar app.jar
-RUN chown appuser:appgroup app.jar
-USER appuser
+RUN chown user:user app.jar
+USER user
 
-EXPOSE 8080
+ENV PORT=7860
+EXPOSE 7860
 
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-Xms128m", "-Djava.security.egd=file:/dev/./urandom", "-jar", "app.jar"]
